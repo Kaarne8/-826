@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fi">
 <head>
@@ -8,7 +9,46 @@
 </head>
 <body>
     <h1>Muistipeli</h1>
-    <div id="game-board"></div>
+    <div id="aloitusvalikko" class="aloitusvalikko">
+        <label for="korttimaaravalinta">Valitse korttien määrä:</label>
+
+        <select id="korttimaaravalinta">
+            <option value="8">8 korttia</option>
+            <option value="12">12 korttia</option>
+            <option value="16" selected>16 korttia</option>
+            <option value="20">20 korttia</option>
+            <option value="24">24 korttia</option>
+            <option value="28">28 korttia</option>
+            <option value="32">32 korttia</option>
+        </select>
+
+        <button id="aloitapeli">Aloita peli</button>
+    </div>
+
+    <div id="pelinakyma" class="pelinakyma" hidden>
+        <aside class="tilastolaatikko">
+            <h2>Pelitilastot</h2>
+
+            <p id="yritykset">Yritykset: 0</p>
+            <p id="oikein">Oikein: 0</p>
+            <p id="vaarin">Väärin: 0</p>
+            <p id="peliaika">Aika: 0 sekuntia</p>
+
+            <button id="uudelleenkaynnistys">Aloita uudelleen</button>
+        </aside>
+        <main class="pelialue">
+            <div id="game-board"></div>
+        </main>
+    </div>
+    <div id="lopetusikkuna" class="lopetusikkuna" hidden>
+        <div class="lopetuslaatikko">
+            <h2>Peli läpäisty!</h2>
+            <div class="lopetuspisteet" id="lopetuspisteet"></div>
+            <p id="lopetustiedot"></p>
+            <button id="uusiPeliLopussa">Pelaa uudelleen</button>
+        </div>
+    </div>
+
     <script type="module" src="./js/game.js"></script>
 </body>
 </html>

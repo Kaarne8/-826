@@ -1,30 +1,259 @@
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 20px;
+    background-color: #171923;
+    color: #f1f5f9;
+}
+h1 {
+    text-align: center;
+    font-size: 36px;
+    margin: 0 0 35px;
+}
+button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #a78bfa;
+    color: #171923;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+
+button:hover:not(:disabled) {
+    background-color: #c4b5fd;
+    transform: translateY(-2px);
+}
+
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.aloitusvalikko {
+    width: 100%;
+    max-width: 380px;
+    margin: 70px auto;
+    padding: 30px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    margin: 0;
+    align-items: stretch;
+    gap: 15px;
+    background-color: #252938;
+    border: 1px solid #45495c;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+.aloitusvalikko label {
+    color: #cbd5e1;
+}
+
+
+select {
+    padding: 10px 14px;
+    border: 1px solid #45495c;
+    border-radius: 8px;
+    background-color: #171923;
+    color: #f1f5f9;
+    font-size: 15px;
+}
+
+
+.pelinakyma {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+
+.pelinakyma[hidden],
+.aloitusvalikko[hidden] {
+    display: none;
+}
+
+.tilastolaatikko {
+    padding: 22px;
+    background-color: #252938;
+    border: 1px solid #45495c;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+
+.tilastolaatikko h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    font-size: 21px;
+    color: #c4b5fd;
+}
+
+.tilastolaatikko p {
+    margin: 16px 0;
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+#oikein {
+    color: #86efac;
+}
+
+#vaarin {
+    color: #fca5a5;
+}
+
+#uudelleenkaynnistys {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.pelialue {
+    min-width: 0;
+    padding: 20px;
+    background-color: #202432;
+    border: 1px solid #34394b;
+    border-radius: 14px;
 }
 
 #game-board {
     display: grid;
-    grid-template-columns: repeat(4, 100px);
-    grid-gap: 10px;
+    grid-template-columns: repeat(4, minmax(60px, 100px));
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
 }
 
 .card {
-    width: 100px;
-    height: 100px;
-    background-color: #ccc;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #343746;
+    border: 2px solid #45495c;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 32px;
+    color: #f1f5f9;
     cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #a78bfa;
 }
 
 .card.flipped {
-    background-color: #fff;
+    background-color: #252938;
+    border: 2px solid #a78bfa;
+    color: #f1f5f9;
+    cursor: default;
+}
+.lopetusikkuna {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.lopetusikkuna[hidden] {
+    display: none;
+}
+
+.lopetuslaatikko {
+    width: 100%;
+    max-width: 360px;
+    padding: 30px 24px;
+    border: 1px solid #45495c;
+    border-radius: 18px;
+    background-color: #252938;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.lopetuslaatikko h2 {
+    margin-top: 0;
+    color: #f1f5f9;
+    font-size: 28px;
+}
+
+.lopetuslaatikko .lopetuspisteet {
+    margin: 18px 0;
+    color: #c4b5fd;
+    font-size: 32px;
+    font-weight: bold;
+}
+#lopetustiedot {
+    margin-bottom: 22px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+/* Tekee selkeämmän pienemmälle näytölle */
+@media (max-width: 700px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .pelinakyma {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tilastolaatikko {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px 15px;
+        align-items: center;
+    }
+
+    .tilastolaatikko h2 {
+        grid-column: 1 / -1;
+        margin-bottom: 8px;
+    }
+
+    #uudelleenkaynnistys {
+        grid-column: 1 / -1;
+        margin-top: 8px;
+    }
+
+    .pelialue {
+        padding: 12px;
+    }
+
+    /* Tekee korteista pienemmät puhelimelle. */
+    #game-board {
+        grid-template-columns: repeat(4, minmax(45px, 85px));
+        gap: 8px;
+    }
+
+    .card {
+        font-size: 24px;
+        border-radius: 9px;
+    }
 }
